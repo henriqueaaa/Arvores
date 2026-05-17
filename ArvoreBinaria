@@ -118,28 +118,36 @@ public class ArvoreBinaria {
         }
     }
 
-    public No removerRecursivo(No raiz, Integer conteudo){
-        if (estaVazia() == true){
+    public No removerRecursivo(No raiz, Integer conteudo) {
+        if (raiz == null) {
             return null;
         }
-        if (conteudo < raiz.getConteudo()){
-            raiz.setEsquerda(removerRecursivo(raiz.getEsquerda(), conteudo);
-        }
-        if (conteudo > raiz.getConteudo()){
-            raiz.setDireita(removerRecursivo(raiz.getEsquerda(), conteudo));
+
+        if (conteudo < raiz.getConteudo()) {
+            raiz.setEsquerda(removerRecursivo(raiz.getEsquerda(), conteudo));
+        } else if (conteudo > raiz.getConteudo()) {
+            raiz.setDireita(removerRecursivo(raiz.getDireita(), conteudo));
         } else {
+
             if (raiz.getEsquerda() == null && raiz.getDireita() == null) {
-               return null;
+                return null;
             }
+
             if (raiz.getDireita() == null) {
-                return raiz.getDireita();
+                return raiz.getEsquerda();
             }
+
             No sucessor = menordosmenores(raiz.getDireita());
             raiz.setConteudo(sucessor.getConteudo());
-            raiz.setDireita((removerRecursivo(raiz.getDireita(), sucessor.getConteudo())));
-            }
+            raiz.setDireita(removerRecursivo(raiz.getDireita(), sucessor.getConteudo()));
+        }
         return raiz;
     }
+
+    public void remover(Integer conteudo) {
+        this.raiz = removerRecursivo(this.raiz, conteudo);
+    }
+
     private No menordosmenores(No no) {
         while (no.getEsquerda() != null) {
             no = no.getEsquerda();
